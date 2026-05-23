@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <title>USAT MCQ Test</title>
-
+<div id="content" style="display:none;">
+    <h2>🎉 Special Content is Now Live!</h2>
+    <p>This content will appear on Sunday 12 PM</p>
+</div>
 <style>
 body{
     font-family: Arial;
@@ -68,8 +71,22 @@ h2{ margin-bottom:20px; }
 </div>
 
 <script>
+function checkTime(){
 
+    let now = new Date();
 
+    let target = new Date();
+    target.setDate(now.getDate() + ((7 - now.getDay()) % 7));
+    target.setHours(12, 0, 0, 0);
+
+    if(now >= target){
+        document.getElementById("content").style.display = "block";
+    }
+}
+
+checkTime();
+setInterval(checkTime, 10000);
+//myweb
 const quizData = [
 {
 question:"1. The average of first eight whole numbers is:",
