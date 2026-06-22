@@ -1,0 +1,243 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+
+#shell{padding:1.5rem 0}
+
+#header{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem 1.75rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#header-left{}
+#header-title{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+#header-sub{font-size:13px;color:var(--color-text-secondary)}
+#header-right{display:flex;gap:10px;flex-shrink:0}
+.stat-pill{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 14px;text-align:center;min-width:72px}
+.stat-pill .sp-val{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.stat-pill .sp-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+
+#prog-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.75rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:14px}
+#prog-bar{flex:1;height:5px;background:var(--color-background-tertiary);border-radius:3px;overflow:hidden}
+#prog-fill{height:100%;width:0%;background:#534AB7;border-radius:3px;transition:width .35s ease}
+#prog-label{font-size:12px;color:var(--color-text-secondary);white-space:nowrap;min-width:80px;text-align:right}
+
+#q-area{}
+
+.q-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem 1.75rem;margin-bottom:1rem;transition:border-color .2s}
+.q-card.answered{border-color:var(--color-border-secondary)}
+
+.q-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.25rem}
+.q-badge{min-width:32px;height:32px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#3C3489;flex-shrink:0;margin-top:1px}
+.q-text{font-size:15px;color:var(--color-text-primary);line-height:1.65}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:46px}
+.opt-btn{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:11px 16px;text-align:left;cursor:pointer;font-size:14px;color:var(--color-text-primary);display:flex;align-items:center;gap:10px;transition:border-color .15s,background .15s;width:100%}
+.opt-btn:hover:not(:disabled){border-color:var(--color-border-secondary);background:var(--color-background-tertiary)}
+.opt-btn:disabled{cursor:default}
+.opt-lbl{min-width:20px;height:20px;border-radius:50%;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0}
+.opt-text{font-size:14px;color:var(--color-text-primary)}
+
+.opt-btn.correct{background:#EAF3DE;border-color:#3B6D11}
+.opt-btn.correct .opt-lbl{background:#3B6D11;border-color:#3B6D11;color:#EAF3DE}
+.opt-btn.correct .opt-text{color:#27500A}
+.opt-btn.wrong{background:#FCEBEB;border-color:#A32D2D}
+.opt-btn.wrong .opt-lbl{background:#A32D2D;border-color:#A32D2D;color:#FCEBEB}
+.opt-btn.wrong .opt-text{color:#791F1F}
+.opt-btn.reveal{background:#EAF3DE;border-color:#3B6D11}
+.opt-btn.reveal .opt-lbl{background:#3B6D11;border-color:#3B6D11;color:#EAF3DE}
+.opt-btn.reveal .opt-text{color:#27500A}
+
+.fb-row{margin-top:10px;margin-left:46px;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--border-radius-md);font-size:13px}
+.fb-row.ok{background:#EAF3DE;color:#27500A}
+.fb-row.bad{background:#FCEBEB;color:#791F1F}
+.fb-row i{font-size:16px;flex-shrink:0}
+
+#result-panel{display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:2.5rem 2rem;text-align:center;margin-top:1rem}
+.rp-icon{width:64px;height:64px;border-radius:50%;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;font-size:28px}
+.rp-icon.great{background:#EAF3DE;color:#27500A}
+.rp-icon.good{background:#E6F1FB;color:#0C447C}
+.rp-icon.ok{background:#FAEEDA;color:#633806}
+.rp-icon.low{background:#FCEBEB;color:#791F1F}
+#rp-title{font-size:22px;font-weight:500;margin-bottom:6px}
+#rp-sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:0 auto 1.75rem}
+.rp-stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 8px}
+.rp-stat .rv{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.rp-stat .rl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.rp-bar-wrap{max-width:380px;margin:0 auto 1.75rem;text-align:left}
+.rp-bar-bg{height:8px;background:var(--color-background-tertiary);border-radius:4px;overflow:hidden;margin-top:6px}
+.rp-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+#retry-btn{padding:10px 28px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:pointer;font-size:14px;color:var(--color-text-primary);display:inline-flex;align-items:center;gap:8px}
+#retry-btn:hover{background:var(--color-background-tertiary)}
+</style>
+
+<div id="shell">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Mathematics MCQ quiz with 36 questions, instant feedback, and final score</h2>
+
+  <div id="header">
+    <div id="header-left">
+      <div id="header-title"><i class="ti ti-math-function" aria-hidden="true" style="font-size:18px;margin-right:8px;vertical-align:-2px"></i>Mathematics Quiz</div>
+      <div id="header-sub">36 questions &nbsp;·&nbsp; Select the best answer for each</div>
+    </div>
+    <div id="header-right">
+      <div class="stat-pill"><div class="sp-val" id="sp-correct" style="color:#27500A">0</div><div class="sp-lbl">Correct</div></div>
+      <div class="stat-pill"><div class="sp-val" id="sp-wrong" style="color:#791F1F">0</div><div class="sp-lbl">Wrong</div></div>
+      <div class="stat-pill"><div class="sp-val" id="sp-left">36</div><div class="sp-lbl">Left</div></div>
+    </div>
+  </div>
+
+  <div id="prog-wrap">
+    <i class="ti ti-chart-line" aria-hidden="true" style="font-size:16px;color:var(--color-text-secondary)"></i>
+    <div id="prog-bar"><div id="prog-fill"></div></div>
+    <div id="prog-label">0 / 36 answered</div>
+  </div>
+
+  <div id="q-area"></div>
+
+  <div id="result-panel">
+    <div class="rp-icon" id="rp-icon"><i class="ti ti-trophy"></i></div>
+    <div id="rp-title"></div>
+    <div id="rp-sub"></div>
+    <div class="rp-stats">
+      <div class="rp-stat"><div class="rv" id="rv-score"></div><div class="rl">Score</div></div>
+      <div class="rp-stat"><div class="rv" id="rv-correct" style="color:#27500A"></div><div class="rl">Correct</div></div>
+      <div class="rp-stat"><div class="rv" id="rv-wrong" style="color:#791F1F"></div><div class="rl">Wrong</div></div>
+    </div>
+    <div class="rp-bar-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary)"><span>Performance</span><span id="rv-pct"></span></div>
+      <div class="rp-bar-bg"><div class="rp-bar-fill" id="rp-bar-fill"></div></div>
+    </div>
+    <button id="retry-btn" onclick="retryQuiz()"><i class="ti ti-refresh" aria-hidden="true"></i> Try again</button>
+  </div>
+</div>
+
+<script>
+const qs=[
+  {q:"(3x ÷ 2) − [(x + 4) ÷ 3] = 25 ÷ 6 &nbsp;&nbsp;→&nbsp; x = ?",opts:["05","06","07","08"],ans:0},
+  {q:"|x − 5| = 6|3 + x| &nbsp;&nbsp;→&nbsp; x = ?",opts:["−3","1","2","5"],ans:0},
+  {q:"x − (1÷x) = 5 &nbsp;&nbsp;→&nbsp; find x³ − (1÷x³) = ?",opts:["115","120","130","140"],ans:3},
+  {q:"a + (1÷a) = 6 &nbsp;&nbsp;→&nbsp; find a³ + (1÷a³) − 50 = ?",opts:["60","66","70","72"],ans:3},
+  {q:"x + (1÷x) = x² + (1÷x²) + 6 &nbsp;&nbsp;→&nbsp; find f(x) = ?",opts:["3","6","9","Need info"],ans:3},
+  {q:"x³ + (1÷x³) − 100, given x − (1÷x) = −5 &nbsp;&nbsp;→&nbsp; find value = ?",opts:["90","100","110","120"],ans:2},
+  {q:"0.89³ + 2.11³ + 9 × 0.89 × 2.11 &nbsp;&nbsp;→&nbsp; simplify = ?",opts:["27","30","33","36"],ans:0},
+  {q:"A:B = 3:7 &nbsp;and&nbsp; A:C = 8:7 &nbsp;&nbsp;→&nbsp; find A:B:C = ?",opts:["24 : 56 : 49","21 : 49 : 56","8 : 7 : 3","3 : 7 : 8"],ans:0},
+  {q:"Two dice rolled &nbsp;&nbsp;→&nbsp; P(sum = 3) = ?",opts:["1 ÷ 12","1 ÷ 18","1 ÷ 9","1 ÷ 6"],ans:2},
+  {q:"Coin tossed three times &nbsp;&nbsp;→&nbsp; P(all heads) = ?",opts:["1 ÷ 8","1 ÷ 6","1 ÷ 4","1 ÷ 2"],ans:0},
+  {q:"3 coins tossed &nbsp;&nbsp;→&nbsp; P(exactly one head) = ?",opts:["3 ÷ 8","1 ÷ 4","1 ÷ 8","1 ÷ 2"],ans:0},
+  {q:"Square pyramid: base = 14 cm, height = 3 cm &nbsp;&nbsp;→&nbsp; total surface area = ?",opts:["392 cm²","420 cm²","448 cm²","400 cm²"],ans:0},
+  {q:"Cylinder length = 3 cm (radius not given) &nbsp;&nbsp;→&nbsp; total surface area = ?",opts:["Need info","300 cm²","400 cm²","450 cm²"],ans:0},
+  {q:"Pyramid: base area = 36 cm², height = 5 cm &nbsp;&nbsp;→&nbsp; volume = ?",opts:["60 cm³","75 cm³","80 cm³","90 cm³"],ans:0},
+  {q:"Circle diameter = 7 cm &nbsp;&nbsp;→&nbsp; area = ?",opts:["38.5 cm²","43.96 cm²","39.25 cm²","49 cm²"],ans:0},
+  {q:"Circle diameter = 14 cm, radii angle = 90° &nbsp;&nbsp;→&nbsp; arc length = ?",opts:["11 cm","10 cm","12 cm","13 cm"],ans:0},
+  {q:"Circle diameter = 28 cm &nbsp;&nbsp;→&nbsp; area = ?",opts:["615.44 cm²","616 cm²","620 cm²","625 cm²"],ans:1},
+  {q:"Two cars at 60° angle, speeds 40 km/h & 20 km/h &nbsp;&nbsp;→&nbsp; distance apart after 90 min = ?",opts:["60 km","75 km","80 km","90 km"],ans:0},
+  {q:"Two cars at 60° angle, speed = 80 km/h each &nbsp;&nbsp;→&nbsp; distance apart after 1 hr = ?",opts:["60 km","80 km","100 km","120 km"],ans:1},
+  {q:"Identify rational numbers from: 7.88788, 0.505605, π",opts:["7.88788 only","0.505605 only","Both A & B","π"],ans:2},
+  {q:"Evaluate 49^(log₇ 6) = ?",opts:["6","12","36","42"],ans:2},
+  {q:"Find the median of: 55, 54, 32, 89, 76",opts:["54","55","65","76"],ans:1},
+  {q:"Find the mode of: 23, 43, 54, 67, 67, 85, 43",opts:["43 & 67 (both)","67 only","54","85"],ans:0},
+  {q:"Which is a triangular number? &nbsp; 6, 3, 8, 5",opts:["3","5","6","8"],ans:2},
+  {q:"Which number is triangular? &nbsp; 3, 5, 6, 8",opts:["3","5","6","8"],ans:2},
+  {q:"Compatible pair in multiplication? &nbsp;(a) 24 & 48 &nbsp;(b) 42 & 24",opts:["a only","b only","Both","None"],ans:0},
+  {q:"Angle between clock hands at 10:40 = ?",opts:["80°","90°","100°","120°"],ans:2},
+  {q:"Angle between clock hands at 8:40 = ?",opts:["100°","120°","140°","160°"],ans:1},
+  {q:"How many times do clock hands coincide in 24 hours?",opts:["11","22","24","44"],ans:1},
+  {q:"3 balls + 1 dozen eggs = Rs. 3000 &nbsp;|&nbsp; 5 balls + 2 dozen eggs = Rs. 5600 &nbsp;&nbsp;→&nbsp; cost of 1 ball & 3 eggs = ?",opts:["Rs. 810","Rs. 850","Rs. 900","Rs. 950"],ans:0},
+  {q:"Tennis balls bought for Rs. 900. If each cost Rs. 30 less, 5 more could be bought &nbsp;&nbsp;→&nbsp; initial count = ?",opts:["15","18","20","25"],ans:0},
+  {q:"Umar takes Rs. 250 from Abdullah & gives Rs. 530 to Bilal → both end up equal. How much more did Umar have than Bilal initially?",opts:["Rs. 390","Rs. 400","Rs. 420","Rs. 450"],ans:2},
+  {q:"Loan Rs. 1,80,000 @ 5% simple interest for 3 years &nbsp;&nbsp;→&nbsp; total amount payable = ?",opts:["Rs. 2,07,000","Rs. 2,06,000","Rs. 2,10,000","Need info"],ans:0},
+  {q:"A : B : C invest = 1,20,000 : 1,35,000 : 1,50,000. Total profit = Rs. 56,000 &nbsp;&nbsp;→&nbsp; A's share = ?",opts:["Rs. 14,000","Rs. 15,000","Rs. 16,000","Rs. 18,000"],ans:2},
+  {q:"2 breads + 12 eggs = Rs. 690 &nbsp;|&nbsp; 5 breads + 6 eggs = Rs. 1145 &nbsp;&nbsp;→&nbsp; cost of 1 bread & 24 eggs = ?",opts:["Rs. 1,300","Rs. 1,400","Rs. 1,500","Rs. 1,600"],ans:0},
+  {q:"Father says: \"When you were born, I was your current age.\" Father is 50 yrs &nbsp;&nbsp;→&nbsp; son's age after 3 years = ?",opts:["20 yrs","22 yrs","23 yrs","25 yrs"],ans:2}
+];
+
+const LABELS=["A","B","C","D"];
+let answered=0,correct=0,wrong=0;
+
+function render(){
+  const area=document.getElementById("q-area");
+  area.innerHTML="";
+  qs.forEach((q,i)=>{
+    const card=document.createElement("div");
+    card.className="q-card";
+    card.id="qc"+i;
+    card.innerHTML=`
+      <div class="q-header">
+        <div class="q-badge">Q${String(i+1).padStart(2,"0")}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <div class="opts" id="opts${i}">
+        ${q.opts.map((o,j)=>`
+          <button class="opt-btn" onclick="choose(${i},${j})">
+            <span class="opt-lbl">${LABELS[j]}</span>
+            <span class="opt-text">${o}</span>
+          </button>`).join("")}
+      </div>
+      <div class="fb-row" id="fb${i}"></div>`;
+    area.appendChild(card);
+  });
+}
+
+function choose(qi,oi){
+  const btns=document.querySelectorAll(`#opts${qi} .opt-btn`);
+  btns.forEach(b=>b.disabled=true);
+  const fb=document.getElementById("fb"+qi);
+  document.getElementById("qc"+qi).classList.add("answered");
+  if(oi===qs[qi].ans){
+    btns[oi].classList.add("correct");
+    fb.className="fb-row ok";
+    fb.innerHTML=`<i class="ti ti-circle-check" aria-hidden="true"></i> Correct! Well done.`;
+    correct++;
+    document.getElementById("sp-correct").textContent=correct;
+  } else {
+    btns[oi].classList.add("wrong");
+    btns[qs[qi].ans].classList.add("reveal");
+    fb.className="fb-row bad";
+    fb.innerHTML=`<i class="ti ti-circle-x" aria-hidden="true"></i> Incorrect. The correct answer is <strong style="margin-left:4px">${LABELS[qs[qi].ans]}. ${qs[qi].opts[qs[qi].ans]}</strong>`;
+    wrong++;
+    document.getElementById("sp-wrong").textContent=wrong;
+  }
+  fb.style.display="flex";
+  answered++;
+  document.getElementById("sp-left").textContent=36-answered;
+  document.getElementById("prog-fill").style.width=(answered/36*100)+"%";
+  document.getElementById("prog-label").textContent=`${answered} / 36 answered`;
+  if(answered===36) setTimeout(showResult,400);
+}
+
+function showResult(){
+  const pct=Math.round(correct/36*100);
+  const rp=document.getElementById("result-panel");
+  rp.style.display="block";
+  let tier,icon,msg;
+  if(pct>=90){tier="great";icon="ti-trophy";msg="Outstanding performance! Excellent work."}
+  else if(pct>=70){tier="good";icon="ti-star";msg="Great job! You have a strong grasp of the material."}
+  else if(pct>=50){tier="ok";icon="ti-thumb-up";msg="Good effort. A bit more practice and you'll nail it."}
+  else{tier="low";icon="ti-refresh";msg="Keep going! Review the topics and try again."}
+  const ic=document.getElementById("rp-icon");
+  ic.className="rp-icon "+tier;
+  ic.innerHTML=`<i class="ti ${icon}" aria-hidden="true"></i>`;
+  document.getElementById("rp-title").textContent=tier==="great"?"Outstanding!":tier==="good"?"Great work!":tier==="ok"?"Good effort!":"Keep practicing!";
+  document.getElementById("rp-sub").textContent=msg;
+  document.getElementById("rv-score").textContent=pct+"%";
+  document.getElementById("rv-correct").textContent=correct;
+  document.getElementById("rv-wrong").textContent=wrong;
+  document.getElementById("rv-pct").textContent=pct+"%";
+  const fill=document.getElementById("rp-bar-fill");
+  const colors={great:"#3B6D11",good:"#185FA5",ok:"#854F0B",low:"#A32D2D"};
+  fill.style.background=colors[tier];
+  setTimeout(()=>fill.style.width=pct+"%",100);
+  rp.scrollIntoView({behavior:"smooth"});
+}
+
+function retryQuiz(){
+  answered=0;correct=0;wrong=0;
+  ["sp-correct","sp-wrong"].forEach(id=>document.getElementById(id).textContent="0");
+  document.getElementById("sp-left").textContent="36";
+  document.getElementById("prog-fill").style.width="0%";
+  document.getElementById("prog-label").textContent="0 / 36 answered";
+  document.getElementById("result-panel").style.display="none";
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+</script>
